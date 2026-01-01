@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://dmmh6qiw8r8lj"]
+
+[ext_resource type="Script" path="res://scnes/Bloco/bloco.gd" id="1_mval4"]
+[ext_resource type="Texture2D" uid="uid://dri7bjmpy4lv6" path="res://arquivos/assets/sprites/jogador.png" id="1_nfdlx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cbilh"]
+size = Vector2(20, 18.5714)
+
+[node name="Bloco" type="StaticBody2D" groups=["blocos"]]
+rotation = 1.5708
+script = ExtResource("1_mval4")
+vermelho = Color(1, 0, 0, 1)
+verde = Color(0, 1, 0, 1)
+azul = Color(0, 0, 1, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_nfdlx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-2.59589e-13, -3.33786e-06)
+scale = Vector2(1, 7)
+shape = SubResource("RectangleShape2D_cbilh")

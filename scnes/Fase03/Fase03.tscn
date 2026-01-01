@@ -1,0 +1,38 @@
+[gd_scene load_steps=6 format=3 uid="uid://1plk2jobet22"]
+
+[ext_resource type="Texture2D" uid="uid://t8h3a40j048f" path="res://arquivos/assets/sprites/campo-roxo.png" id="1_7ikhk"]
+[ext_resource type="PackedScene" uid="uid://ccw4ndm50b6vy" path="res://scnes/Jogador/jogador.tscn" id="2_y3qhk"]
+[ext_resource type="PackedScene" uid="uid://dhp6y508rm0e5" path="res://scnes/Bola/bola.tscn" id="3_sdsml"]
+[ext_resource type="PackedScene" uid="uid://dmmh6qiw8r8lj" path="res://scnes/Bloco/bloco.tscn" id="4_382u1"]
+[ext_resource type="PackedScene" uid="uid://bjgkehcanmbxi" path="res://scnes/GameManager/game_manager.tscn" id="5_f7ybk"]
+
+[node name="Fase03" type="Node2D"]
+
+[node name="Fundo" type="Sprite2D" parent="."]
+position = Vector2(407, 328.5)
+scale = Vector2(0.645312, 0.920833)
+texture = ExtResource("1_7ikhk")
+
+[node name="Jogador" parent="." instance=ExtResource("2_y3qhk")]
+position = Vector2(400, 560)
+
+[node name="Bola" parent="." instance=ExtResource("3_sdsml")]
+position = Vector2(398, 490)
+
+[node name="Blocos" type="Node2D" parent="."]
+
+[node name="Bloco" parent="Blocos" instance=ExtResource("4_382u1")]
+position = Vector2(394, 278)
+vida_bloco = 2
+
+[node name="Bloco3" parent="Blocos" instance=ExtResource("4_382u1")]
+position = Vector2(566, 276)
+vida_bloco = 3
+
+[node name="Bloco2" parent="Blocos" instance=ExtResource("4_382u1")]
+position = Vector2(217, 278)
+vida_bloco = 1
+
+[node name="GameManager" parent="." node_paths=PackedStringArray("blocos") instance=ExtResource("5_f7ybk")]
+blocos = NodePath("../Blocos")
+proxima_fase = "res://scnes/Fase04/Fase04.tscn"

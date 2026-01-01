@@ -1,0 +1,29 @@
+[gd_scene load_steps=6 format=3 uid="uid://dhp6y508rm0e5"]
+
+[ext_resource type="Texture2D" uid="uid://cxprgb67hbd3w" path="res://arquivos/assets/sprites/bola.png" id="1_uho7v"]
+[ext_resource type="Script" path="res://scnes/Bola/bola.gd" id="1_xgbi1"]
+[ext_resource type="AudioStream" uid="uid://cjlsu8a0u8xn8" path="res://arquivos/assets/sons/impacto-jogador.wav" id="3_x2120"]
+[ext_resource type="AudioStream" uid="uid://c4q303iao71ll" path="res://arquivos/assets/sons/impacto-barreira.wav" id="4_43hyu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5l0oe"]
+
+[node name="Bola" type="Area2D" groups=["jogadores"]]
+script = ExtResource("1_xgbi1")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_uho7v")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_5l0oe")
+
+[node name="Timer" type="Timer" parent="."]
+one_shot = true
+
+[node name="SomJogador" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_x2120")
+
+[node name="SomBlocos" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_43hyu")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

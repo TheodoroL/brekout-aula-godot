@@ -1,0 +1,43 @@
+[gd_scene load_steps=4 format=3 uid="uid://ccw4ndm50b6vy"]
+
+[ext_resource type="Texture2D" uid="uid://dri7bjmpy4lv6" path="res://arquivos/assets/sprites/jogador.png" id="1_trrhr"]
+
+[sub_resource type="GDScript" id="GDScript_m1ejl"]
+script/source = "extends StaticBody2D
+
+var velocidade : float = 700
+var x_minimo : float  = 46;
+var x_maximo : float = 755;
+
+
+
+func _process(delta : float) -> void:
+	movimentacao_jogador(delta)
+	limitar_tela()
+	
+
+func movimentacao_jogador(delta : float) -> void :
+	if Input.is_action_pressed(\"Esquerda\"):
+		position.x -= velocidade *delta
+		
+	elif Input.is_action_pressed(\"Direita\"):
+		position.x += velocidade *delta
+	
+	
+
+func limitar_tela() -> void :
+	position.x = clamp(position.x, x_minimo, x_maximo)
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ft85p"]
+size = Vector2(20, 130)
+
+[node name="Jogador" type="StaticBody2D" groups=["jogadores"]]
+rotation = 1.5708
+script = SubResource("GDScript_m1ejl")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_trrhr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_ft85p")
